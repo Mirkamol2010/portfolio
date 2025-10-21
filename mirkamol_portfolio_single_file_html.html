@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirkamol — Portfolio</title>
+  <meta name="description" content="<!-- -- EDIT ME -- --> Professional portfolio">
+
+  <!-- Fonts & icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Styles -->
+  <style>
+    :root{
+      --bg: #0f1724; /* dark navy */
+      --card: rgba(255,255,255,0.03);
+      --muted: #9aa4b2;
+      --accent: linear-gradient(90deg,#7c3aed,#06b6d4);
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius: 14px;
+      font-family: 'Inter',system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent),
+                  radial-gradient(1000px 400px at 90% 90%, rgba(6,182,212,0.06), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:20px;box-shadow:0 6px 18px rgba(6,182,212,0.08);
+    }
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{color:#fff;background:var(--glass)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:32px 0}
+    .hero-left h1{font-size:36px;margin:0 0 12px}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,#7c3aed,#06b6d4);border:none;padding:12px 18px;border-radius:12px;color:white;font-weight:600;cursor:pointer;box-shadow:0 8px 30px rgba(7,9,26,0.6)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .hero-right{background:var(--card);padding:22px;border-radius:16px;backdrop-filter:blur(6px);box-shadow:0 12px 40px rgba(2,6,23,0.6)}
+    .profile-pic{width:100%;height:360px;border-radius:12px;object-fit:cover;background:linear-gradient(180deg,#111827,#0b1220);display:block}
+
+    /* About & skills */
+    .grid-2{display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:28px}
+    .card{background:var(--glass);padding:18px;border-radius:12px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .skill{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);color:var(--muted);font-weight:600}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+    .project{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:14px;border-radius:12px;overflow:hidden;position:relative}
+    .project .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+    .project h3{margin:0 0 8px}
+
+    /* Contact */
+    .contact{margin-top:28px;padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+    form{display:grid;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:#e6eef8}
+
+    footer{margin:30px 0 60px;color:var(--muted);text-align:center}
+
+    /* small screens */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr;}
+      .grid-2{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      .hero-right{order: -1}
+    }
+
+    /* Fancy animated background shapes */
+    .shape{position:fixed;z-index:0;filter:blur(60px);opacity:0.12;pointer-events:none}
+    .shape.one{width:520px;height:520px;left:-120px;top:-120px;background:radial-gradient(circle at 30% 30%, #7c3aed, transparent)}
+    .shape.two{width:420px;height:420px;right:-80px;bottom:-80px;background:radial-gradient(circle at 70% 70%, #06b6d4, transparent)}
+
+  </style>
+</head>
+<body>
+  <div class="shape one" aria-hidden></div>
+  <div class="shape two" aria-hidden></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <div style="font-weight:700">Mirkamol</div>
+          <div style="font-size:12px;color:var(--muted)">Developer / Designer</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="btn ghost" id="theme-toggle" title="Toggle theme"><i class="fa-regular fa-sun"></i></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Salom, men Mirkamol. Developer man</h1>
+          <p>Men interaktiv veb-ilovalar, chiroyli UI va tez ishlovchi frontendlarni yarataman. Portfolioing quyida.</p>
+          <div class="cta">
+            <a class="btn" href="#projects">Loyihalarimni ko'rish</a>
+            <a class="btn ghost" href="#contact">Bog'lanish</a>
+          </div>
+          <div style="margin-top:18px;color:var(--muted);font-size:13px">Tez: HTML • CSS • JavaScript</div>
+        </div>
+
+        <aside class="hero-right card">
+          <img class="profile-pic" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="profile">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div>
+              <div style="font-weight:700">Hire me</div>
+              <div style="color:var(--muted);font-size:13px">Available for freelance & full-time</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:700">$30/hr</div>
+              <div style="color:var(--muted);font-size:13px">HTML / CSS / JavaScript</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="grid-2" id="about">
+        <div class="card">
+          <h2>About me</h2>
+          <p style="color:var(--muted)">Men interaktiv veb-sahifalar va oYINLAR yaratishda ixtisoslashganman. Loyihalarimda foydalanilgan texnologiyalar: React, Next.js, Tailwind, GSAP, REST API va boshqalar.</p>
+
+          <h3 style="margin-top:12px">Skills</h3>
+          <div class="skills">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">React</div>
+            <div class="skill">GSAP</div>
+            <div class="skill">Figma</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Quick facts</h3>
+            <ul style="color:var(--muted);margin:8px 0 0 18px;padding:0;">
+              <li>Residence: Uzbekistan</li>
+              <li>Experience: 16 years</li>
+              <li>Open to: Remote work / Freelance</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Contact</h3>
+            <div style="color:var(--muted);margin-top:8px">Email: <a href="mailto:mirkamol141@gmail.com" style="color:inherit">mirkamol141@gmail.com</a></div>
+            <div style="margin-top:8px">
+              <a href="#" aria-label="github" style="margin-right:8px"><i class="fa-brands fa-github"></i></a>
+              <a href="#" aria-label="linkedin"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2 style="margin-top:28px">Selected projects</h2>
+        <div class="projects">
+          <!-- Project 1 -->
+          <article class="project" data-sr>
+            <div class="meta">Web / UI</div>
+            <h3><!-- -- EDIT ME -- --> Project One</h3>
+            <p style="color:var(--muted);margin-bottom:10px">Short description — nima qilgani va texnologiyalar.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <a class="btn" href="#">Live</a>
+              <a class="btn ghost" href="#">Code</a>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project" data-sr>
+            <div class="meta">App / React</div>
+            <h3>Project Two</h3>
+            <p style="color:var(--muted);margin-bottom:10px">Qisqacha tavsif.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <a class="btn" href="#">Live</a>
+              <a class="btn ghost" href="#">Code</a>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project" data-sr>
+            <div class="meta">Design</div>
+            <h3>Project Three</h3>
+            <p style="color:var(--muted);margin-bottom:10px">Qisqacha tavsif.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <a class="btn" href="#">Preview</a>
+              <a class="btn ghost" href="#">Case study</a>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project" data-sr>
+            <div class="meta">Tooling</div>
+            <h3>Project Four</h3>
+            <p style="color:var(--muted);margin-bottom:10px">Qisqacha tavsif.</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <a class="btn" href="#">Demo</a>
+              <a class="btn ghost" href="#">Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <form onsubmit="event.preventDefault(); contactSubmit();">
+          <input id="name" placeholder="Ismingiz" required>
+          <input id="email" type="email" placeholder="Email" required>
+          <textarea id="message" rows="5" placeholder="Xabar..." required></textarea>
+          <div style="display:flex;gap:10px">
+            <button class="btn" type="submit">Yuborish</button>
+            <button class="btn ghost" type="button" onclick="copyEmail()">Emailni nusxalash</button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+
+    <footer>
+      © <!-- -- EDIT ME -- --> SAYT MATERIALLRI MUALLIFLIK HUQUQIGA EGA MATERILARNI TOGRIDAN TOGRI KOCHIRISH MUMKIN EMAS
+    </footer>
+  </div>
+
+  <!-- Scripts: GSAP + ScrollReveal for nice entrance effects -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <script>
+    // -- Small interaction scripts --
+    function contactSubmit(){
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const msg = document.getElementById('message').value;
+      // Default behavior: open mailto so server not required. Edit if you have backend.
+      const subject = encodeURIComponent('Portfolio message from ' + name);
+      const body = encodeURIComponent(msg + '\n\nFrom: ' + name + ' ('+email+')');
+      window.location.href = `mailto:your@email.com?subject=${subject}&body=${body}`;
+    }
+    function copyEmail(){
+      navigator.clipboard.writeText('your@email.com').then(()=>{
+        alert('Email nusxalandi: your@email.com');
+      });
+    }
+
+    // Theme toggle (simple)
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', ()=>{
+      document.documentElement.classList.toggle('light');
+      if(document.documentElement.classList.contains('light')){
+        document.documentElement.style.setProperty('--bg','#f8fafc');
+        document.documentElement.style.setProperty('color','#071023');
+      } else {
+        document.documentElement.style.setProperty('--bg','#0f1724');
+      }
+    });
+
+    // Entrance animations with gsap
+    gsap.from('header .brand', {y:-20, opacity:0, duration:0.8});
+    gsap.from('.hero-left h1', {y:20, opacity:0, duration:0.9, delay:0.2});
+    gsap.from('.hero-right', {scale:0.98, opacity:0, duration:0.9, delay:0.3});
+
+    // Scroll Reveal for projects
+    ScrollReveal().reveal('[data-sr]',{distance:'20px',interval:80,delay:120,origin:'bottom',opacity:0,scale:0.98});
+
+    // Subtle floating for shapes
+    gsap.to('.shape.one', {y:30, repeat:-1, yoyo:true, duration:8, ease:'sine.inOut'});
+    gsap.to('.shape.two', {y:-30, repeat:-1, yoyo:true, duration:9, ease:'sine.inOut'});
+  </script>
+</body>
+</html>
